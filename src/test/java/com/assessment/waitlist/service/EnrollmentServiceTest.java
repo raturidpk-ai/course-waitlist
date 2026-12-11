@@ -92,15 +92,15 @@ class EnrollmentServiceTest {
         assertEquals(1, service.waitlist(1L).size());
         assertEquals(3L, service.waitlist(1L).get(0).learnerId());
     }
-//
-//    @Test
-//    void duplicateOrInvalidDropDoesNotChangeEnrollmentCount() {
-//        service.enroll(1L, 1L);
-////        assertEquals(OperationCode.INVALID_DROP, service.drop(1L, 2L).code());
-//        assertEquals(OperationCode.DROPPED, service.drop(1L, 1L).code());
-//        assertEquals(OperationCode.NOT_ENROLLED, service.drop(1L, 1L).code());
-//        assertEquals(0, service.enrolled(1L).size());
-//    }
+
+    @Test
+    void duplicateOrInvalidDropDoesNotChangeEnrollmentCount() {
+        service.enroll(1L, 1L);
+        assertEquals(OperationCode.NOT_ENROLLED, service.drop(1L, 2L).code());
+        assertEquals(OperationCode.DROPPED, service.drop(1L, 1L).code());
+        assertEquals(OperationCode.INVALID_DROP, service.drop(1L, 1L).code());
+        assertEquals(0, service.enrolled(1L).size());
+    }
 
     @Test
     void noEligibleWaitlistedLearnerLeavesSeatVacant() {
